@@ -289,10 +289,11 @@ div.csl-indent {
    
   <ul>
   <li><a href="#load-netlist" id="toc-load-netlist" class="nav-link active" data-scroll-target="#load-netlist"><span class="header-section-number">9</span> Load netlist</a></li>
-  <li><a href="#sweep-both-base-and-collector-current" id="toc-sweep-both-base-and-collector-current" class="nav-link" data-scroll-target="#sweep-both-base-and-collector-current"><span class="header-section-number">10</span> Sweep both base and collector current</a></li>
-  <li><a href="#load-simulation-results-into-numpy-arrays" id="toc-load-simulation-results-into-numpy-arrays" class="nav-link" data-scroll-target="#load-simulation-results-into-numpy-arrays"><span class="header-section-number">11</span> Load simulation results into numpy arrays</a></li>
-  <li><a href="#correct-the-sign-for-collector-current" id="toc-correct-the-sign-for-collector-current" class="nav-link" data-scroll-target="#correct-the-sign-for-collector-current"><span class="header-section-number">12</span> Correct the sign for collector current</a></li>
-  <li><a href="#plot-one-line-per-base-voltage" id="toc-plot-one-line-per-base-voltage" class="nav-link" data-scroll-target="#plot-one-line-per-base-voltage"><span class="header-section-number">13</span> Plot one line per base voltage</a></li>
+  <li><a href="#spice-netlist" id="toc-spice-netlist" class="nav-link" data-scroll-target="#spice-netlist"><span class="header-section-number">10</span> SPICE netlist</a></li>
+  <li><a href="#sweep-both-base-and-collector-current" id="toc-sweep-both-base-and-collector-current" class="nav-link" data-scroll-target="#sweep-both-base-and-collector-current"><span class="header-section-number">11</span> Sweep both base and collector current</a></li>
+  <li><a href="#load-simulation-results-into-numpy-arrays" id="toc-load-simulation-results-into-numpy-arrays" class="nav-link" data-scroll-target="#load-simulation-results-into-numpy-arrays"><span class="header-section-number">12</span> Load simulation results into numpy arrays</a></li>
+  <li><a href="#correct-the-sign-for-collector-current" id="toc-correct-the-sign-for-collector-current" class="nav-link" data-scroll-target="#correct-the-sign-for-collector-current"><span class="header-section-number">13</span> Correct the sign for collector current</a></li>
+  <li><a href="#plot-one-line-per-base-voltage" id="toc-plot-one-line-per-base-voltage" class="nav-link" data-scroll-target="#plot-one-line-per-base-voltage"><span class="header-section-number">14</span> Plot one line per base voltage</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.dev/mimeiners/elk/blob/main/lab/lab_07_CurveTracer.ipynb" class="toc-action"><i class="bi bi-github"></i>Seite editieren</a></li><li><a href="https://github.com/mimeiners/elk/issues/new" class="toc-action"><i class="bi empty"></i>Problem melden</a></li></ul></div></nav>
     </div>
@@ -318,7 +319,7 @@ div.csl-indent {
 </header>
 
 
-<div id="4c2d2533" class="cell" data-execution_count="1">
+<div id="50b6b95e" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> ngspyce <span class="im">as</span> ng</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
@@ -328,14 +329,35 @@ div.csl-indent {
 </div>
 <section id="load-netlist" class="level1" data-number="9">
 <h1 data-number="9"><span class="header-section-number">9</span> Load netlist</h1>
-<div id="dc2a4a7e" class="cell" data-execution_count="2">
+<div id="3758b4c4" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>ng.source(<span class="st">'../files/spice/ngspyce/npn.cir'</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="sweep-both-base-and-collector-current" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Sweep both base and collector current</h1>
-<div id="7fe72158" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>ng.cmd(<span class="st">'dc vcc 0 2 .02 vbb .7 1.2 .1'</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="spice-netlist" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> SPICE netlist</h1>
+<pre class="spice"><code>.title NPN Curve Trace
+
+* LIBRARIES
+* .include bc337.cir
+
+* BC337AP ZETEX Spice model Last revision 4/90 Medium Power
+* ZTX Si 625mW 45V 800mA 100MHz pkg:TO-92 1,2,3
+.MODEL QBC337AP NPN ( IS=3.94E-14 BF=175 VAF=109.4 IKF=0.8 ISE=7.4E-15
++ NE=1.3 BR=20.5 NR=0.974 VAR=14.25 IKR=0.1 ISC=3.16E-13 NC=1.2 RB=1.1
++ RE=0.1259 RC=0.0539 CJE=6.3E-11 TF=7.5E-10 CJC=1.58E-11 VJC=0.505
++ MJC=0.39 TR=8.5E-8 )
+
+* MAIN CIRCUIT
+Vbb Vb 0 DC 0
+Vcc Vc 0 DC 10
+Q1 Vc Vb 0 QBC337AP
+
+.end</code></pre>
+</section>
+<section id="sweep-both-base-and-collector-current" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Sweep both base and collector current</h1>
+<div id="b324e069" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>ng.cmd(<span class="st">'dc vcc 0 2 .02 vbb .7 1.2 .1'</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>['Doing analysis at TEMP = 27.000000 and TNOM = 27.000000',
  'Using SPARSE 1.3 as Direct Linear Solver',
@@ -344,31 +366,31 @@ div.csl-indent {
 </div>
 </div>
 </section>
-<section id="load-simulation-results-into-numpy-arrays" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Load simulation results into numpy arrays</h1>
-<div id="c7633454" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>vb, vc, Ivcc <span class="op">=</span> <span class="bu">map</span>(ng.vector, [<span class="st">'Vb'</span>, <span class="st">'Vc'</span>, <span class="st">'I(Vcc)'</span>])</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="load-simulation-results-into-numpy-arrays" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Load simulation results into numpy arrays</h1>
+<div id="82bc60da" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>vb, vc, Ivcc <span class="op">=</span> <span class="bu">map</span>(ng.vector, [<span class="st">'Vb'</span>, <span class="st">'Vc'</span>, <span class="st">'I(Vcc)'</span>])</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="correct-the-sign-for-collector-current" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Correct the sign for collector current</h1>
-<div id="4c1b2846" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ic <span class="op">=</span> <span class="op">-</span>Ivcc</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="correct-the-sign-for-collector-current" class="level1" data-number="13">
+<h1 data-number="13"><span class="header-section-number">13</span> Correct the sign for collector current</h1>
+<div id="8ee7fd4e" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>ic <span class="op">=</span> <span class="op">-</span>Ivcc</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="plot-one-line-per-base-voltage" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> Plot one line per base voltage</h1>
-<div id="6128f6d8" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>series <span class="op">=</span> np.unique(vb)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _vb <span class="kw">in</span> series:</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    plt.plot(vc[vb <span class="op">==</span> _vb], ic[vb <span class="op">==</span> _vb], <span class="st">'-'</span>,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>             label<span class="op">=</span><span class="st">'Vb = </span><span class="sc">{:.1f}</span><span class="st">'</span>.<span class="bu">format</span>(_vb))</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">'center right'</span>)</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Output characteristics for BC337'</span>)</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Collector-emitter voltage in V'</span>)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Collector current in A'</span>)</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="plot-one-line-per-base-voltage" class="level1" data-number="14">
+<h1 data-number="14"><span class="header-section-number">14</span> Plot one line per base voltage</h1>
+<div id="1d30c748" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>series <span class="op">=</span> np.unique(vb)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> _vb <span class="kw">in</span> series:</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    plt.plot(vc[vb <span class="op">==</span> _vb], ic[vb <span class="op">==</span> _vb], <span class="st">'-'</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>             label<span class="op">=</span><span class="st">'Vb = </span><span class="sc">{:.1f}</span><span class="st">'</span>.<span class="bu">format</span>(_vb))</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>plt.legend(loc<span class="op">=</span><span class="st">'center right'</span>)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">'Output characteristics for BC337'</span>)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">'Collector-emitter voltage in V'</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">'Collector current in A'</span>)</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">

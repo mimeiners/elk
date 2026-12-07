@@ -490,21 +490,21 @@ H(j \omega) &amp;= \frac{V_{out}(j\omega)}{V_{in}(j\omega)} \\
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode c code-with-copy"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">*</span> Uebertragungsfunktion und Rauschanalyse eines RC<span class="op">-</span>Tiefpasses</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="op">*</span> NETZWERK</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>Rs vs vy <span class="dv">1</span><span class="er">k</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>Cy vy <span class="dv">0</span> <span class="dv">1</span><span class="bu">u</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>Vs vs <span class="dv">0</span> <span class="dv">1</span> AC <span class="dv">1</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="op">*</span> ANALYSEN</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="op">*</span> Kleinsignalanalyse <span class="op">(</span>ac<span class="op">)</span> fuer die Uebertragungsfunktion</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>ac dec <span class="dv">100</span> <span class="dv">1</span> <span class="dv">1</span><span class="er">Meg</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">*</span> Rauschanalyse am Ausgangsknoten <span class="op">(</span>vy<span class="op">)</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>noise V<span class="op">(</span>vy<span class="op">)</span> Vs dec <span class="dv">100</span> <span class="dv">1</span> <span class="dv">1</span><span class="er">Meg</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>end</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<pre class="spice"><code>* Uebertragungsfunktion und Rauschanalyse eines RC-Tiefpasses
+
+* NETZWERK
+Rs vs vy 1k
+Cy vy 0 1u
+Vs vs 0 1 AC 1
+
+* ANALYSEN
+* Kleinsignalanalyse (ac) fuer die Uebertragungsfunktion
+.ac dec 100 1 1Meg
+
+* Rauschanalyse am Ausgangsknoten (vy)
+.noise V(vy) Vs dec 100 1 1Meg
+
+.end</code></pre>
 </div>
 </div>
 </div>
