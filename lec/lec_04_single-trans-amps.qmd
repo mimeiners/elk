@@ -2,8 +2,6 @@
 
 ## Einführung Verstärker
 
-
-
 * Amplifiers usually use electronic devices operating in the  <span style="color:##ff0000">Active Region\.</span>
   * A BJT is used as an amplifier when biased in the  <span style="color:##ff0000">forward\-active region\.</span>
   * The FET can be used as amplifier if operated in the  <span style="color:##ff0000">pinch\-off or saturation region\.</span>
@@ -133,15 +131,15 @@ Quelle: Microelectronic Circuit Design\, Jaeger/Blaclock\, 6\. Ed\.\, Kap\. 7\.1
 
 Quelle: „Analysis and Design of Analog Integrated Circuits“\, Gray et al\.\, Wiley\, 2010
 
-| Bipolartransistor | MOSFET |
-| :-: | :-: |
-| Exponentielle Charakteristik | Quadratische Charakteristik |
-| Aktiv vorwärts: VCB > 0 | Sättigung: VDS > VGS – VTH |
-| Sättigung: VCB < 0 | Linearer Bereich \(Triode\): VDS < VGS – VTH |
-| Finiter Basisstrom | Null Gate\-Strom |
-| Early\-Effekt | Kanallängenmodulation |
-| Diffusionsströme | Driftströme |
-| \- | Spannungsabhängiger Widerstand |
+|      Bipolartransistor       |                    MOSFET                    |
+|:----------------------------:|:--------------------------------------------:|
+| Exponentielle Charakteristik |         Quadratische Charakteristik          |
+|   Aktiv vorwärts: VCB > 0    |          Sättigung: VDS > VGS – VTH          |
+|      Sättigung: VCB < 0      | Linearer Bereich \(Triode\): VDS < VGS – VTH |
+|      Finiter Basisstrom      |               Null Gate\-Strom               |
+|        Early\-Effekt         |            Kanallängenmodulation             |
+|       Diffusionsströme       |                 Driftströme                  |
+|              \-              |        Spannungsabhängiger Widerstand        |
 
 Quelle: Microelectronics\, Razavi
 
@@ -167,12 +165,12 @@ Quelle: „Elektronische Bauelemente“\, Reisch\, Springer\, 2007
 
 ## Betriebsarten
 
-| VBE | VBC | Betriebsart \(npn\) |
-| :-: | :-: | :-: |
-| > 0 | < 0 | Vorwärtsbetrieb \(normaler Betrieb\) |
+| VBE | VBC |          Betriebsart \(npn\)          |
+|:---:|:---:|:-------------------------------------:|
+| > 0 | < 0 | Vorwärtsbetrieb \(normaler Betrieb\)  |
 | < 0 | > 0 | Rückwärtsbetrieb \(inverser Betrieb\) |
-| < 0 | < 0 | Sperrbetrieb |
-| > 0 | > 0 | Sättigung |
+| < 0 | < 0 |             Sperrbetrieb              |
+| > 0 | > 0 |               Sättigung               |
 
 Quelle: „Elektronische Bauelemente“\, Reisch\, 2007; „Aktive elektronische Bauelemente“\, Stiny\, 2019
 

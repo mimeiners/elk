@@ -1,0 +1,33 @@
+.title KiCad schematic
+
+* LIBRARIES
+.include "./lib/elk.lib"
+
+* OPTIONS
+.save all
+.probe alli
+.probe p(R1)
+.probe p(R2)
+.probe p(D1)
+.probe p(VCC1)
+
+* PARAMETER
+.param R1=100 R2=1k VCC=5
+
+* ANALYSIS
+*.save @d1[id] @d1[vd]
+
+.control
+set controlswait
+.endc
+
+.op
+
+* MAIN CIRCUIT
+R1 /vcc /vd {R1}
+R2 /vd GND {R2}
+D1 /vd GND 1N4001
+VCC1 /vcc GND DC {VCC} 
+
+.end
+

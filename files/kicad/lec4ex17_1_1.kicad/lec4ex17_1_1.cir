@@ -1,0 +1,29 @@
+.title KiCad schematic
+.include "./lib/elk.lib"
+.save all
+.probe alli
+.probe p(RE1)
+.probe p(RB2)
+.probe p(RB1)
+.probe p(RC1)
+.probe p(Q1)
+.probe p(VCC1)
+
+.param RC=650 RE=560 RB1=10k RB2=5626 VCC=10
+
+.op
+
+RE1 ve GND {RE}
+RB2 vb GND {RB2}
+RB1 VCC vb {RB1}
+RC1 VCC vc {RC}
+Q1 vc vb ve Q2N3904
+VCC1 VCC GND DC {VCC} 
+
+.control
+run
+print all
+.endc
+
+.end
+
