@@ -1252,7 +1252,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "* PARAMETER\n.param RB1=10k RB2=5625 RC=680 RE=560  RE2=10 Ri=50 CK1=10u CK2=1u CE=1u RL=10k\n\n* ANALYSIS\n.control\nset controlswait\nwrdata ./data/lec4ex17_1_2.csv v(vo)\n.endc"
+	(text "* PARAMETER\n.param RB1=10k RB2=5625 RC=680 RE=560  RE2=10 Ri=50 CK1=10u CK2=1u CE=1u RL=10k\n\n* ANALYSIS\n.control\nset controlswait\nset wr_singlescale\nset wr_vecnames\nwrdata ./data/lec4ex17_1_2.csv vin vo\n.endc"
 		(exclude_from_sim no)
 		(at 124.968 38.1 0)
 		(effects
